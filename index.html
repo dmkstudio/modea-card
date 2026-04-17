@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ModeA — Atelier de Couture · Cannes</title>
+<meta name="description" content="Atelier de couture sur mesure à Cannes. Unique. Comme vous."/>
+<meta property="og:title" content="ModeA — Atelier de Couture"/>
+<meta property="og:description" content="Unique. Comme vous. · Cannes · Côte d'Azur"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;1,200;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after {
+  margin:0; padding:0; box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ══ VARIABLES ══ */
+:root {
+  --bg:       #F4F2ED;
+  --card:     #FDFCF9;
+  --emerald:  #3A6800;
+  --emerald2: #5A8C00;
+  --emerald3: #78A800;
+  --ink:      #141412;
+  --ink-2:    #323230;
+  --ink-3:    #5A5A54;
+  --ink-4:    #909088;
+  --border:   rgba(90,140,0,.18);
+  --divider:  rgba(90,140,0,.08);
+  --radius:   20px;
+}
+:root.dark {
+  --bg:       #000000;
+  --card:     #0A0A09;
+  --emerald:  #A8CC00;
+  --emerald2: #88AA00;
+  --emerald3: #6A8800;
+  --ink:      #F5F5F0;
+  --ink-2:    #C8C8C0;
+  --ink-3:    #787870;
+  --ink-4:    #404038;
+  --border:   rgba(168,204,0,.18);
+  --divider:  rgba(255,255,255,.05);
+}
+
+/* ══ BASE ══ */
+html, body {
+  width:100%; min-height:100vh;
+  background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  overflow-x:hidden;
+  transition:background .6s ease;
+  /* iOS smooth rendering */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* iOS momentum scroll on back */
+.back-scroll {
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+}
+
+/* Vignette */
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 90% 80% at 50% 40%,
+    rgba(255,255,255,.4) 0%, transparent 70%),
+  radial-gradient(ellipse 120% 120% at 50% 50%,
+    transparent 60%, rgba(0,0,0,.07) 100%);
+}
+:root.dark body::after { display:none; }
+
+/* ══ SPLASH ══ */
+.splash {
+  position:fixed; inset:0; z-index:999;
+  background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+.splash.out { opacity:0; }
+.splash-logo {
+  display:flex; align-items:flex-end;
+  line-height:1; position:absolute;
+  transform-origin:center center;
+  will-change:transform, opacity;
+}
+.sp-m {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:108px; font-weight:200; font-style:italic;
+  line-height:.84; letter-spacing:-4px;
+  color:var(--ink); opacity:0;
+}
+.sp-ode {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:44px; font-weight:200;
+  line-height:1; letter-spacing:4px; color:var(--ink-2);
+  margin-bottom:5px; margin-left:-1px; opacity:0;
+}
+.sp-a {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:44px; font-weight:200;
+  line-height:1; margin-bottom:5px; opacity:0;
+  color:var(--emerald);
+}
+
+/* ══ SCENE ══ */
+.scene {
+  perspective:1200px;
+  width:min(600px, 100vw);
+  padding:0 10px;
+  position:relative; z-index:1;
+}
+.flipper {
+  position:relative; width:100%;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.card-front, .card-back {
+  width:100%;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform;
+}
+.card-front { position:relative; }
+.card-back {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  transform:rotateY(180deg);
+  background:linear-gradient(180deg, #FBFBF9 0%, #F5F5F2 100%);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.04),
+    0 6px 16px rgba(0,0,0,.07),
+    0 20px 48px rgba(0,0,0,.07),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+
+/* ══ CARD ══ */
+.card {
+  background:linear-gradient(180deg, #FFFFFF 0%, #F8F7F4 100%);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  position:relative;
+  box-shadow:
+    0 1px 1px  rgba(0,0,0,.03),
+    0 2px 4px  rgba(0,0,0,.04),
+    0 8px 20px rgba(0,0,0,.07),
+    0 24px 56px rgba(0,0,0,.07),
+    0 48px 80px rgba(0,0,0,.04),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  opacity:0;
+  animation:cardLift 1.2s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+  overflow:hidden;
+}
+
+/* Dark mode */
+:root.dark .card {
+  background:linear-gradient(180deg, #111110 0%, #080807 100%);
+  border-color:transparent;
+  box-shadow:0 8px 60px rgba(0,0,0,.95);
+}
+:root.dark .card-back {
+  background:linear-gradient(180deg, #111110 0%, #080807 100%);
+  border-color:transparent;
+  box-shadow:0 8px 60px rgba(0,0,0,.95);
+  inset 0 1px 0 rgba(255,255,255,.04);
+}
+/* Dark lime lines top+bottom */
+:root.dark .card::before,
+:root.dark .card-back::after {
+  content:''; position:absolute; inset:0; z-index:10;
+  border-radius:var(--radius); pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      transparent 0%,
+      rgba(168,204,0,.6) 20%,
+      rgba(200,240,0,.8) 50%,
+      rgba(168,204,0,.6) 80%,
+      transparent 100%)
+    top / 100% 1px no-repeat,
+    linear-gradient(90deg,
+      transparent 0%,
+      rgba(168,204,0,.6) 20%,
+      rgba(200,240,0,.8) 50%,
+      rgba(168,204,0,.6) 80%,
+      transparent 100%)
+    bottom / 100% 1px no-repeat;
+}
+
+/* ══ KEYFRAMES ══ */
+@keyframes cardLift {
+  from { opacity:0; transform:translateY(20px) scale(.97); }
+  to   { opacity:1; transform:translateY(0)    scale(1);   }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0);    }
+}
+@keyframes expandW {
+  from { opacity:0; transform:scaleX(.05); }
+  to   { opacity:1; transform:scaleX(1);   }
+}
+
+/* ══ TOP CONTROLS ══ */
+.ctrl-left {
+  position:absolute; top:16px; left:18px;
+  display:flex; gap:8px; z-index:20;
+  opacity:0; animation:fadeUp .6s ease 2.2s forwards;
+}
+.ctrl-right {
+  position:absolute; top:16px; right:18px;
+  display:flex; align-items:center; z-index:20;
+  border:1px solid rgba(27,67,50,.12);
+  border-radius:50px; overflow:hidden;
+  opacity:0; animation:fadeUp .6s ease 2.2s forwards;
+}
+:root.dark .ctrl-right { border-color:rgba(168,204,0,.2); }
+
+.icon-btn {
+  width:32px; height:32px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(27,67,50,.12); border-radius:50%;
+  background:transparent; cursor:pointer; text-decoration:none;
+  transition:border-color .3s, background .3s;
+}
+.icon-btn:hover { border-color:rgba(27,67,50,.3); background:rgba(27,67,50,.04); }
+:root.dark .icon-btn { border-color:rgba(168,204,0,.2); }
+:root.dark .icon-btn:hover { border-color:rgba(168,204,0,.4); background:rgba(168,204,0,.06); }
+.icon-btn svg { display:block; }
+.icon-btn svg path, .icon-btn svg line, .icon-btn svg circle {
+  stroke:var(--ink-3); stroke-width:1.4; fill:none;
+  stroke-linecap:round; stroke-linejoin:round;
+  transition:stroke .3s;
+}
+.icon-btn:hover svg path, .icon-btn:hover svg line { stroke:var(--emerald); }
+
+.lang-btn {
+  font-family:'Montserrat',sans-serif;
+  font-size:7px; font-weight:400; letter-spacing:1.5px;
+  color:var(--ink-4); background:transparent; border:none;
+  padding:7px 12px; cursor:pointer; transition:color .3s;
+  text-transform:uppercase;
+}
+.lang-btn.on { color:var(--emerald); }
+.lang-sep { width:1px; height:12px; background:rgba(27,67,50,.1); flex-shrink:0; }
+:root.dark .lang-sep { background:rgba(168,204,0,.15); }
+
+.theme-btn {
+  background:transparent; border:none; cursor:pointer;
+  padding:6px 10px; display:flex; align-items:center;
+  color:var(--ink-4); transition:color .3s;
+}
+.theme-btn:hover { color:var(--emerald); }
+:root.dark .icon-sun { display:none !important; }
+:root.dark .icon-moon { display:block !important; }
+
+/* ══ HERO ══ */
+.hero {
+  padding:64px 52px 38px;
+  display:flex; flex-direction:column; align-items:center;
+  position:relative;
+}
+
+.logo {
+  display:flex; align-items:flex-end; line-height:1;
+  will-change:opacity;
+}
+.big-m {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:108px; font-weight:200; font-style:italic;
+  line-height:.84; letter-spacing:-4px;
+  color:var(--ink);
+}
+.rest-ode {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:44px; font-weight:200;
+  line-height:1; letter-spacing:4px; color:var(--ink-2);
+  margin-bottom:5px; margin-left:-1px;
+}
+.rest-a {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:44px; font-weight:200;
+  line-height:1; margin-bottom:5px;
+  color:var(--emerald);
+}
+
+.logo-line {
+  width:180px; height:1px; margin-top:22px;
+  background:linear-gradient(to right,
+    transparent,
+    rgba(27,67,50,.2) 30%,
+    rgba(27,67,50,.2) 70%,
+    transparent);
+  opacity:0; animation:expandW 1.2s ease 1.1s forwards;
+  transform-origin:center;
+}
+:root.dark .logo-line { background:linear-gradient(to right,transparent,rgba(168,204,0,.25) 30%,rgba(168,204,0,.25) 70%,transparent); }
+
+.atelier {
+  font-family:'Montserrat',sans-serif;
+  font-size:9px; font-weight:400; letter-spacing:8px;
+  color:var(--emerald2); text-transform:uppercase;
+  margin-top:16px;
+  opacity:0; animation:fadeUp .8s ease 1.3s forwards;
+}
+
+/* Slogan — two lines, staggered */
+.slogan {
+  margin-top:8px; text-align:center;
+}
+.slogan-1, .slogan-2 {
+  display:block;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:22px; font-weight:300; font-style:italic;
+  color:var(--ink-3); letter-spacing:.5px; line-height:1.3;
+  opacity:0;
+}
+.slogan-1 { animation:fadeUp .7s ease 1.5s forwards; }
+.slogan-2 { animation:fadeUp .7s ease 1.7s forwards; }
+
+/* ══ DIVIDER ══ */
+.divider {
+  height:1px; margin:0 52px;
+  background:linear-gradient(to right,
+    transparent,
+    var(--divider) 20%,
+    var(--divider) 80%,
+    transparent);
+}
+
+/* ══ CONTACTS ══ */
+.contacts {
+  padding:16px 52px 20px;
+  opacity:0; animation:fadeUp .8s ease 1.8s forwards;
+}
+.row {
+  display:flex; align-items:center; gap:16px;
+  padding:13px 8px; margin:0 -8px;
+  border-bottom:1px solid var(--divider);
+  text-decoration:none; border-radius:8px;
+  transition:background .25s ease; cursor:pointer;
+}
+.row:last-child { border-bottom:none; }
+.row:hover { background:rgba(27,67,50,.04); }
+:root.dark .row:hover { background:rgba(168,204,0,.04); }
+.row:hover .row-label { color:var(--emerald); }
+.row:hover .row-icon { opacity:.8; transform:translateX(-2px); }
+
+.row-icon {
+  width:20px; height:20px; flex-shrink:0; opacity:.35;
+  transition:opacity .25s, transform .25s;
+  display:flex; align-items:center; justify-content:center;
+}
+.row-icon svg { width:17px; height:17px; }
+.row-icon svg path, .row-icon svg circle,
+.row-icon svg rect, .row-icon svg polyline {
+  stroke:var(--emerald); stroke-width:1.4; fill:none;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+
+.row-info { flex:1; display:flex; flex-direction:column; gap:2px;
+  transition:transform .25s; }
+.row:hover .row-info { transform:translateX(2px); }
+
+.row-label {
+  font-family:'Montserrat',sans-serif;
+  font-size:12.5px; font-weight:400; color:var(--ink-2);
+  letter-spacing:.2px; transition:color .25s;
+}
+.row-meta {
+  font-family:'Montserrat',sans-serif;
+  font-size:9.5px; font-weight:300; color:var(--ink-4);
+  letter-spacing:.3px;
+}
+
+/* Phone split */
+.split { cursor:default; align-items:center; }
+.split-btns { display:flex; gap:8px; flex:1; }
+.split-btn {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:5px;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px; font-weight:400; letter-spacing:1px;
+  color:var(--emerald); text-decoration:none; text-transform:uppercase;
+  padding:9px 8px; border:1px solid rgba(27,67,50,.18);
+  border-radius:50px; background:transparent;
+  transition:background .25s, border-color .25s; white-space:nowrap;
+}
+.split-btn:hover { background:rgba(27,67,50,.05); border-color:rgba(27,67,50,.35); }
+.split-num { font-size:12px; letter-spacing:.5px; text-transform:none; }
+:root.dark .split-btn { border-color:rgba(168,204,0,.2); color:var(--emerald); }
+:root.dark .split-btn:hover { background:rgba(168,204,0,.06); border-color:rgba(168,204,0,.4); }
+
+/* ══ FOOTER ══ */
+.footer {
+  padding:14px 36px 20px 36px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px;
+  border-top:1px solid var(--divider);
+  border-radius:0 0 var(--radius) var(--radius);
+  background:rgba(250,250,248,.9);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  opacity:0; animation:fadeUp .8s ease 2s forwards;
+}
+:root.dark .footer { background:rgba(8,8,7,.9); border-top-color:rgba(168,204,0,.1); }
+
+.footer-loc {
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(6.5px, 1.8vw, 8px);
+  font-weight:400; letter-spacing:clamp(1.5px, 0.5vw, 2.5px);
+  color:var(--ink-4); text-transform:uppercase;
+  white-space:nowrap; flex-shrink:1; min-width:0;
+}
+
+.flip-btn {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-family:'Montserrat',sans-serif;
+  font-size:8px; font-weight:400; letter-spacing:2px;
+  color:var(--emerald); text-transform:uppercase;
+  border:1px solid rgba(27,67,50,.2); border-radius:50px;
+  background:transparent; padding:8px 0; width:128px;
+  cursor:pointer; transition:background .25s, border-color .25s;
+  flex-shrink:0;
+}
+.flip-btn:hover {
+  background:rgba(27,67,50,.06); border-color:rgba(27,67,50,.35);
+}
+.flip-btn svg { width:10px; height:10px; transition:transform .5s ease; }
+.flip-btn:hover svg { transform:rotate(180deg); }
+.flip-btn svg path { stroke:var(--emerald); stroke-width:1.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+:root.dark .flip-btn { border-color:rgba(168,204,0,.25); }
+:root.dark .flip-btn:hover { background:rgba(168,204,0,.07); border-color:rgba(168,204,0,.45); }
+
+/* ══ BACK CARD ══ */
+.back-inner {
+  flex:1; display:flex; flex-direction:column;
+  overflow:hidden; position:relative;
+}
+
+.back-head {
+  padding:20px 52px 12px;
+  border-bottom:1px solid var(--divider);
+  display:flex; flex-direction:column; align-items:center;
+}
+.back-eyebrow {
+  font-family:'Montserrat',sans-serif;
+  font-size:9px; font-weight:400; letter-spacing:8px;
+  color:var(--emerald2); text-transform:uppercase; margin-bottom:7px;
+}
+.back-title {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(30px, 7.5vw, 38px); font-weight:200; font-style:italic;
+  color:var(--ink); letter-spacing:2px;
+}
+.back-tagline {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(13px, 3.2vw, 15px); font-weight:300; font-style:italic;
+  color:var(--ink-4); margin-top:5px; letter-spacing:.3px;
+}
+.back-rule {
+  display:flex; align-items:center; gap:10px;
+  width:120px; margin-top:10px;
+}
+.back-rule-line {
+  flex:1; height:1px;
+  background:linear-gradient(to right,transparent,rgba(27,67,50,.18) 50%,transparent);
+}
+:root.dark .back-rule-line { background:linear-gradient(to right,transparent,rgba(168,204,0,.2) 50%,transparent); }
+.back-rule-dot {
+  width:3px; height:3px; border-radius:50%;
+  background:var(--emerald2); opacity:.5; flex-shrink:0;
+}
+
+.back-scroll {
+  flex:1; overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.back-scroll::-webkit-scrollbar { display:none; }
+
+.services { padding:2px 52px 6px; }
+
+.svc {
+  display:flex; align-items:flex-start; gap:14px;
+  padding:8px 0; border-bottom:1px solid var(--divider);
+  cursor:pointer; opacity:0;
+  user-select:none; -webkit-user-select:none;
+}
+.svc:last-child { border-bottom:none; }
+.svc.open { background:rgba(27,67,50,.03); margin:0 -52px; padding-left:52px; padding-right:52px; }
+:root.dark .svc.open { background:rgba(168,204,0,.04); }
+
+.svc-num {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(13px, 3vw, 15px); font-weight:300; font-style:italic;
+  color:var(--emerald2); min-width:22px; margin-top:3px; opacity:.7;
+  transition:opacity .3s;
+}
+.svc.open .svc-num { opacity:1; }
+
+.svc-body { flex:1; display:flex; flex-direction:column; gap:3px; }
+.svc-head { display:flex; align-items:center; justify-content:space-between; }
+.svc-name {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(19px, 4.8vw, 23px); font-weight:300; color:var(--ink);
+  letter-spacing:.3px; line-height:1.15;
+}
+.svc-desc {
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(11px, 2.8vw, 13px); font-weight:300; color:var(--ink-3);
+  letter-spacing:.2px; line-height:1.5; margin-top:3px;
+}
+.svc-arrow {
+  flex-shrink:0; color:var(--emerald2); opacity:.5;
+  margin-left:8px; will-change:transform;
+}
+
+.svc-expand {
+  overflow:hidden; height:0; opacity:0;
+  will-change:height, opacity;
+}
+.svc-detail {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(15px, 3.5vw, 17px); font-weight:300; font-style:italic;
+  color:var(--ink-2); line-height:1.6; letter-spacing:.3px;
+  margin-top:8px; padding-top:8px;
+  border-top:1px solid var(--divider);
+}
+.svc-cta {
+  display:inline-block;
+  font-family:'Montserrat',sans-serif;
+  font-size:8px; font-weight:400; letter-spacing:2.5px;
+  color:var(--emerald2); text-transform:uppercase;
+  text-decoration:none; margin-top:10px; margin-bottom:4px;
+  transition:letter-spacing .3s, color .3s;
+}
+.svc-cta:hover { letter-spacing:3.5px; color:var(--emerald); }
+
+.back-foot {
+  padding:13px 52px 18px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:1px solid var(--divider);
+  border-radius:0 0 var(--radius) var(--radius);
+  background:rgba(250,250,248,.9);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+:root.dark .back-foot { background:rgba(8,8,7,.9); border-top-color:rgba(168,204,0,.1); }
+
+.mini-logo { display:flex; align-items:flex-end; opacity:.3; }
+.mini-m   { font-family:'Cormorant Garamond',Georgia,serif; font-size:24px; font-weight:200; font-style:italic; color:var(--ink); line-height:.85; letter-spacing:-1px; }
+.mini-ode { font-family:'Cormorant Garamond',Georgia,serif; font-size:11px; font-weight:200; color:var(--ink-2); margin-bottom:2px; letter-spacing:2px; }
+.mini-a   { font-family:'Cormorant Garamond',Georgia,serif; font-size:11px; font-weight:200; color:var(--emerald); margin-bottom:2px; }
+
+/* Smooth theme transition */
+.card, .card-back, .row, .split-btn, .flip-btn,
+.footer, .back-foot, .back-head, .svc-name, .svc-desc,
+.back-title, .back-eyebrow, .row-label, .row-meta,
+.footer-loc, .ctrl-right, .icon-btn {
+  transition:background .5s ease, color .5s ease, border-color .5s ease !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══ SPLASH ══ -->
+<div class="splash" id="splash">
+  <div class="splash-logo" id="splashLogo">
+    <span class="sp-m"   id="spM">M</span>
+    <span class="sp-ode" id="spOde">ode</span>
+    <span class="sp-a"   id="spA">A</span>
+  </div>
+</div>
+
+<div class="scene">
+<div class="flipper" id="flipper">
+
+<!-- ══ FRONT ══ -->
+<div class="card-front card">
+
+  <!-- Controls -->
+  <div class="ctrl-left">
+    <a class="icon-btn" href="#" onclick="downloadVCard(event)" title="Enregistrer le contact">
+      <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 3v12M7 11l5 5 5-5M3 18v1a2 2 0 002 2h14a2 2 0 002-2v-1"/></svg>
+    </a>
+    <button class="icon-btn" onclick="shareCard()">
+      <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+    </button>
+  </div>
+
+  <div class="ctrl-right">
+    <button class="lang-btn on" onclick="setLang('fr')">FR</button>
+    <div class="lang-sep"></div>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <div class="lang-sep"></div>
+    <button class="theme-btn" onclick="toggleTheme()">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="11" height="11" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="logo" id="heroLogo" style="opacity:0">
+      <span class="big-m">M</span>
+      <span class="rest-ode">ode</span>
+      <span class="rest-a">A</span>
+    </div>
+    <div class="logo-line"></div>
+    <div class="atelier" data-fr="Atelier de Couture" data-ru="Ателье высокой моды">Atelier de Couture</div>
+    <div class="slogan">
+      <span class="slogan-1" data-fr="Unique." data-ru="Уникально.">Unique.</span>
+      <span class="slogan-2" data-fr="Comme vous." data-ru="Как вы.">Comme vous.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Contacts -->
+  <div class="contacts">
+
+    <div class="row split">
+      <div class="row-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="split-btns">
+        <a class="split-btn split-num" href="tel:+33766071476">+33 7 66 07 14 76</a>
+        <a class="split-btn" href="https://wa.me/33766071476" target="_blank">
+          <svg viewBox="0 0 24 24" width="11" height="11"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <a class="row" href="https://mail.google.com/mail/?view=cm&to=modea.cannes@gmail.com" target="_blank">
+      <div class="row-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg></div>
+      <div class="row-info">
+        <div class="row-label">modea.cannes@gmail.com</div>
+        <div class="row-meta" data-fr="Réponse sous 24h" data-ru="Ответ в течение 24 часов">Réponse sous 24h</div>
+      </div>
+    </a>
+
+    <a class="row" href="https://instagram.com/modea.azur" target="_blank">
+      <div class="row-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" style="fill:var(--emerald2);stroke:none"/></svg></div>
+      <div class="row-info">
+        <div class="row-label">@modea.azur</div>
+        <div class="row-meta">Instagram</div>
+      </div>
+    </a>
+
+    <a class="row" href="https://maps.app.goo.gl/NzsEhnfU2pUDcsho9" target="_blank">
+      <div class="row-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+      <div class="row-info">
+        <div class="row-label">138 Av. de Grasse, Cannes</div>
+        <div class="row-meta" data-fr="Sur rendez-vous · 06400" data-ru="По записи · Канны">Sur rendez-vous · 06400</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-loc" data-fr="Nice — Cannes — Monaco" data-ru="Ницца — Канны — Монако">Nice — Cannes — Monaco</div>
+    <button class="flip-btn" onclick="doFlip()">
+      <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M20 10a8 8 0 00-8-8 8 8 0 00-5.66 2.34M4 14a8 8 0 008 8 8 8 0 005.66-2.34"/></svg>
+      <span data-fr="Nos services" data-ru="Наши услуги">Nos services</span>
+    </button>
+  </div>
+
+</div><!-- /front -->
+
+<!-- ══ BACK ══ -->
+<div class="card-back">
+  <div class="back-inner">
+
+    <div class="back-head">
+      <div class="back-eyebrow" data-fr="Atelier ModeA" data-ru="Ателье ModeA">Atelier ModeA</div>
+      <div class="back-title" data-fr="Nos Services" data-ru="Наши услуги">Nos Services</div>
+      <div class="back-tagline" data-fr="L'art de coudre votre unicité" data-ru="Искусство шить вашу уникальность">L'art de coudre votre unicité</div>
+      <div class="back-rule"><div class="back-rule-line"></div><div class="back-rule-dot"></div><div class="back-rule-line"></div></div>
+    </div>
+
+    <div class="back-scroll">
+      <div class="services">
+
+        <div class="svc" onclick="toggleSvc(this)">
+          <div class="svc-num">01</div>
+          <div class="svc-body">
+            <div class="svc-head">
+              <div class="svc-name" data-fr="Création sur mesure" data-ru="Пошив на заказ">Création sur mesure</div>
+              <div class="svc-arrow"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="svc-desc" data-fr="Robes, tailleurs et pièces uniques selon vos désirs" data-ru="Платья, костюмы и уникальные изделия по вашим пожеланиям">Robes, tailleurs et pièces uniques selon vos désirs</div>
+            <div class="svc-expand"><div>
+              <div class="svc-detail" data-fr="De l'esquisse à l'essayage, chaque pièce est créée uniquement pour vous — votre silhouette, vos matières, votre style." data-ru="От эскиза до примерки — каждое изделие создаётся исключительно для вас, с учётом фигуры и вкуса.">De l'esquisse à l'essayage, chaque pièce est créée uniquement pour vous — votre silhouette, vos matières, votre style.</div>
+              <a class="svc-cta" href="https://wa.me/33766071476" target="_blank" data-fr="Prendre rendez-vous →" data-ru="Записаться →">Prendre rendez-vous →</a>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="svc" onclick="toggleSvc(this)">
+          <div class="svc-num">02</div>
+          <div class="svc-body">
+            <div class="svc-head">
+              <div class="svc-name" data-fr="Retouches & ajustements" data-ru="Подгонка и ретушь">Retouches & ajustements</div>
+              <div class="svc-arrow"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="svc-desc" data-fr="Ajustement parfait de toutes vos tenues existantes" data-ru="Идеальная посадка любой вещи из вашего гардероба">Ajustement parfait de toutes vos tenues existantes</div>
+            <div class="svc-expand"><div>
+              <div class="svc-detail" data-fr="Nous ajustons chaque couture avec précision pour que votre tenue vous habille comme une seconde peau." data-ru="Подгоняем каждый шов с ювелирной точностью — вещь садится как будто создана именно для вас.">Nous ajustons chaque couture avec précision pour que votre tenue vous habille comme une seconde peau.</div>
+              <a class="svc-cta" href="https://wa.me/33766071476" target="_blank" data-fr="Prendre rendez-vous →" data-ru="Записаться →">Prendre rendez-vous →</a>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="svc" onclick="toggleSvc(this)">
+          <div class="svc-num">03</div>
+          <div class="svc-body">
+            <div class="svc-head">
+              <div class="svc-name" data-fr="Broderie & décoration" data-ru="Вышивка и декор">Broderie & décoration</div>
+              <div class="svc-arrow"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="svc-desc" data-fr="Broderies artisanales, ornements et finitions de luxe" data-ru="Ручная вышивка, отделка и люксовые финишные детали">Broderies artisanales, ornements et finitions de luxe</div>
+            <div class="svc-expand"><div>
+              <div class="svc-detail" data-fr="Monogrammes, motifs et fils précieux travaillés à la main — une touche unique pour sublimer vos tenues." data-ru="Монограммы, узоры и драгоценные нити вручную — деталь, которая делает вещь особенной.">Monogrammes, motifs et fils précieux travaillés à la main — une touche unique pour sublimer vos tenues.</div>
+              <a class="svc-cta" href="https://wa.me/33766071476" target="_blank" data-fr="Prendre rendez-vous →" data-ru="Записаться →">Prendre rendez-vous →</a>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="svc" onclick="toggleSvc(this)">
+          <div class="svc-num">04</div>
+          <div class="svc-body">
+            <div class="svc-head">
+              <div class="svc-name" data-fr="Uniformes professionnels" data-ru="Форменная одежда">Uniformes professionnels</div>
+              <div class="svc-arrow"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="svc-desc" data-fr="Sur mesure pour hôtels, restaurants et équipages de yachts" data-ru="Пошив для отелей, ресторанов и экипажей яхт">Sur mesure pour hôtels, restaurants et équipages de yachts</div>
+            <div class="svc-expand"><div>
+              <div class="svc-detail" data-fr="Des tenues sur mesure pour les équipes d'hôtels, restaurants et yachts — coupe irréprochable, image soignée." data-ru="Форменная одежда для отелей, ресторанов и яхт — безупречный крой, достойный образ команды.">Des tenues sur mesure pour les équipes d'hôtels, restaurants et yachts — coupe irréprochable, image soignée.</div>
+              <a class="svc-cta" href="https://wa.me/33766071476" target="_blank" data-fr="Demander un devis →" data-ru="Запросить расчёт →">Demander un devis →</a>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="svc" onclick="toggleSvc(this)">
+          <div class="svc-num">05</div>
+          <div class="svc-body">
+            <div class="svc-head">
+              <div class="svc-name" data-fr="Réparations & restauration" data-ru="Реставрация и ремонт">Réparations & restauration</div>
+              <div class="svc-arrow"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="svc-desc" data-fr="Restauration de pièces vintage et tissus délicats" data-ru="Восстановление винтажных вещей и деликатных тканей">Restauration de pièces vintage et tissus délicats</div>
+            <div class="svc-expand"><div>
+              <div class="svc-detail" data-fr="Vos pièces vintage retrouvent leur éclat d'origine grâce à des techniques adaptées à chaque tissu." data-ru="Возвращаем винтажным вещам первоначальный вид, работая с каждой тканью по индивидуальной технике.">Vos pièces vintage retrouvent leur éclat d'origine grâce à des techniques adaptées à chaque tissu.</div>
+              <a class="svc-cta" href="https://wa.me/33766071476" target="_blank" data-fr="Prendre rendez-vous →" data-ru="Записаться →">Prendre rendez-vous →</a>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="svc" onclick="toggleSvc(this)">
+          <div class="svc-num">06</div>
+          <div class="svc-body">
+            <div class="svc-head">
+              <div class="svc-name" data-fr="Conseils & stylisme" data-ru="Стиль и консультации">Conseils & stylisme</div>
+              <div class="svc-arrow"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="svc-desc" data-fr="Accompagnement personnalisé pour sublimer votre silhouette" data-ru="Персональное сопровождение для создания вашего образа">Accompagnement personnalisé pour sublimer votre silhouette</div>
+            <div class="svc-expand"><div>
+              <div class="svc-detail" data-fr="Un regard expert sur votre garde-robe pour construire un style cohérent qui vous ressemble vraiment." data-ru="Профессиональный взгляд на ваш гардероб — помогаем выстроить стиль, который отражает вашу личность.">Un regard expert sur votre garde-robe pour construire un style cohérent qui vous ressemble vraiment.</div>
+              <a class="svc-cta" href="https://wa.me/33766071476" target="_blank" data-fr="Prendre rendez-vous →" data-ru="Записаться →">Prendre rendez-vous →</a>
+            </div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="back-foot">
+      <div class="mini-logo">
+        <span class="mini-m">M</span>
+        <span class="mini-ode">ode</span>
+        <span class="mini-a">A</span>
+      </div>
+      <button class="flip-btn" onclick="returnToFront()">
+        <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M20 10a8 8 0 00-8-8 8 8 0 00-5.66 2.34M4 14a8 8 0 008 8 8 8 0 005.66-2.34"/></svg>
+        <span data-fr="Retour" data-ru="Назад">Retour</span>
+      </button>
+    </div>
+
+  </div>
+</div><!-- /back -->
+
+</div><!-- /flipper -->
+</div><!-- /scene -->
+
+<script>
+'use strict';
+
+// ══ SPLASH MORPH ══
+let splashDone = false;
+function runSplash() {
+  if (splashDone) return; splashDone = true;
+  const splash = document.getElementById('splash');
+  const logo   = document.getElementById('splashLogo');
+  const sM = document.getElementById('spM');
+  const sO = document.getElementById('spOde');
+  const sA = document.getElementById('spA');
+  const hero = document.getElementById('heroLogo');
+  if (!splash || !hero) return;
+
+  // M rises
+  sM.style.transform = 'translateY(12px)';
+  setTimeout(() => {
+    sM.style.transition = 'opacity .4s ease, transform .4s cubic-bezier(0.16,1,0.3,1)';
+    sM.style.opacity = '1'; sM.style.transform = 'translateY(0)';
+  }, 40);
+
+  // odeA fades in
+  setTimeout(() => {
+    sO.style.transition = 'opacity .35s ease';
+    sA.style.transition = 'opacity .35s ease .08s';
+    sO.style.opacity = '1'; sA.style.opacity = '1';
+  }, 480);
+
+  // Morph to hero
+  setTimeout(() => {
+    const t = hero.getBoundingClientRect();
+    const c = logo.getBoundingClientRect();
+    const s = Math.min(t.width / c.width, t.height / c.height);
+    const tx = t.left + t.width/2  - (c.left + c.width/2);
+    const ty = t.top  + t.height/2 - (c.top  + c.height/2);
+    logo.style.transition = 'transform .65s cubic-bezier(0.4,0,0.2,1)';
+    logo.style.transform  = `translate(${tx}px,${ty}px) scale(${s})`;
+  }, 1000);
+
+  // Show real logo, hide splash seamlessly
+  setTimeout(() => {
+    hero.style.transition = 'none';
+    hero.style.opacity = '1';
+  }, 1650);
+  setTimeout(() => {
+    logo.style.transition = 'opacity .22s ease';
+    logo.style.opacity = '0';
+    splash.classList.add('out');
+    setTimeout(() => { splash.style.display = 'none'; }, 500);
+  }, 1660);
+}
+document.fonts.ready.then(() => setTimeout(runSplash, 80));
+setTimeout(runSplash, 400);
+
+// ══ HEIGHT SYNC ══
+function syncH() {
+  const front = document.querySelector('.card-front');
+  const back  = document.querySelector('.card-back');
+  const flip  = document.getElementById('flipper');
+  if (!front || !back || !flip) return;
+  const h = front.offsetHeight;
+  flip.style.height = h + 'px';
+  back.style.height = h + 'px';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  syncH(); setTimeout(syncH,300); setTimeout(syncH,900); setTimeout(syncH,1800);
+});
+document.fonts.ready.then(syncH);
+window.addEventListener('resize', syncH);
+
+// ══ FLIP — spring ══
+let flipping = false, curAngle = 0, isFront = true;
+
+function spring(from, to, mid, done) {
+  if (flipping) return;
+  flipping = true;
+  const flipper = document.getElementById('flipper');
+  const dur = 520, t0 = performance.now();
+  let midFired = false;
+
+  function ease(t) {
+    return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  }
+  function step(now) {
+    const t = Math.min((now-t0)/dur, 1);
+    const angle = from + (to-from)*ease(t);
+    flipper.style.transform = `rotateY(${angle}deg)`;
+    curAngle = angle;
+    if (!midFired && Math.abs(angle-from) >= Math.abs(to-from)*.5) {
+      midFired = true; if (mid) mid();
+    }
+    if (t < 1) {
+      requestAnimationFrame(step);
+    } else {
+      flipper.style.transform = `rotateY(${to}deg)`;
+      curAngle = to;
+      flipping = false;
+      if (done) done();
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+function revealBack() {
+  const els = [
+    document.querySelector('.back-head'),
+    ...document.querySelectorAll('.svc'),
+    document.querySelector('.back-foot')
+  ].filter(Boolean);
+  els.forEach(el => {
+    el.style.transition = 'none';
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-12px)';
+  });
+  els.forEach((el, i) => {
+    setTimeout(() => {
+      el.style.transition = 'opacity .4s ease, transform .4s cubic-bezier(0.16,1,0.3,1)';
+      el.style.opacity = '1'; el.style.transform = 'translateX(0)';
+    }, i * 48);
+  });
+}
+
+function doFlip() {
+  if (flipping || !isFront) return;
+  isFront = false;
+  if (navigator.vibrate) navigator.vibrate(10);
+  revealBack();
+  spring(0, 180, null, () => {
+    document.getElementById('flipper').classList.add('flipped');
+  });
+}
+
+function returnToFront() {
+  if (flipping || isFront) return;
+  if (navigator.vibrate) navigator.vibrate(10);
+  document.querySelectorAll('.svc.open').forEach(el => {
+    const exp = el.querySelector('.svc-expand');
+    const arr = el.querySelector('.svc-arrow');
+    el.classList.remove('open');
+    if (exp) { exp.style.height='0'; exp.style.opacity='0'; }
+    if (arr) arr.style.transform='rotate(0deg)';
+  });
+  syncH();
+  const front = [
+    document.querySelector('.card-front .hero'),
+    document.querySelector('.card-front .divider'),
+    document.querySelector('.card-front .contacts'),
+    document.querySelector('.card-front .footer')
+  ].filter(Boolean);
+  front.forEach(el => {
+    el.style.transition = 'none';
+    el.style.opacity = '0'; el.style.transform = 'translateX(14px)';
+  });
+  spring(180, 360,
+    () => {
+      front.forEach((el,i) => setTimeout(() => {
+        el.style.transition = 'opacity .4s ease, transform .4s cubic-bezier(0.16,1,0.3,1)';
+        el.style.opacity = '1'; el.style.transform = 'translateX(0)';
+      }, i * 60));
+    },
+    () => {
+      document.getElementById('flipper').style.transform = 'rotateY(0deg)';
+      curAngle = 0;
+      document.getElementById('flipper').classList.remove('flipped');
+      isFront = true;
+    }
+  );
+}
+
+// ══ ACCORDION ══
+function toggleSvc(item) {
+  if (navigator.vibrate) navigator.vibrate(8);
+  const isOpen = item.classList.contains('open');
+  const exp = item.querySelector('.svc-expand');
+  const arr = item.querySelector('.svc-arrow');
+  document.querySelectorAll('.svc.open').forEach(o => {
+    if (o === item) return;
+    o.classList.remove('open');
+    const e = o.querySelector('.svc-expand');
+    const a = o.querySelector('.svc-arrow');
+    if (e) springClose(e);
+    if (a) a.style.transform = 'rotate(0deg)';
+  });
+  if (isOpen) {
+    item.classList.remove('open');
+    springClose(exp);
+    arr.style.transition = 'transform .38s cubic-bezier(0.34,1.56,0.64,1)';
+    arr.style.transform = 'rotate(0deg)';
+  } else {
+    item.classList.add('open');
+    springOpen(exp);
+    arr.style.transition = 'transform .38s cubic-bezier(0.34,1.56,0.64,1)';
+    arr.style.transform = 'rotate(180deg)';
+
+    // Auto-scroll iOS style — quick, right after open
+    setTimeout(() => {
+      const scroll = document.querySelector('.back-scroll');
+      if (!scroll) return;
+      const itemRect   = item.getBoundingClientRect();
+      const scrollRect = scroll.getBoundingClientRect();
+      const offset = itemRect.top - scrollRect.top - 12;
+      if (offset > 0) {
+        scroll.scrollBy({ top: offset, behavior: 'smooth' });
+      }
+    }, 180);
+  }
+}
+
+function springOpen(el) {
+  el.style.height = 'auto'; el.style.opacity = '1';
+  const h = el.scrollHeight;
+  el.style.height = '0'; el.style.opacity = '0';
+  animate(el, {height:0, opacity:0}, {height:h, opacity:1}, 440);
+}
+function springClose(el) {
+  const h = el.offsetHeight;
+  animate(el, {height:h, opacity:1}, {height:0, opacity:0}, 380, () => { el.style.height = '0'; });
+}
+function animate(el, from, to, dur, cb) {
+  const t0 = performance.now();
+  function ease(t) { return 1 - Math.pow(1-t,3)*Math.cos(t*Math.PI*1.5)*(1-t*.25); }
+  function step(now) {
+    const t = Math.min((now-t0)/dur,1), e = ease(t);
+    Object.keys(from).forEach(k => {
+      el.style[k] = (from[k]+(to[k]-from[k])*e) + (k==='opacity'?'':'px');
+    });
+    if (t<1) requestAnimationFrame(step);
+    else if (cb) cb();
+  }
+  requestAnimationFrame(step);
+}
+
+// ══ VCARD DOWNLOAD ══
+function downloadVCard(e) {
+  e.preventDefault();
+  const vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'FN:ModeA Atelier de Couture',
+    'ORG:ModeA',
+    'TITLE:Atelier de Couture · Cannes',
+    'TEL;TYPE=CELL:+33766071476',
+    'EMAIL:modea.cannes@gmail.com',
+    'URL:https://instagram.com/modea.azur',
+    'ADR;TYPE=WORK:;;138 Av. de Grasse;Cannes;;06400;France',
+    'NOTE:Unique. Comme vous. · Nice — Cannes — Monaco',
+    'END:VCARD'
+  ].join('\n');
+  const blob = new Blob([vcard], {type:'text/vcard'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = 'ModeA.vcf'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+
+function toggleTheme() {
+  const d = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('modea-theme', d?'dark':'light');
+}
+if (localStorage.getItem('modea-theme')==='dark')
+  document.documentElement.classList.add('dark');
+
+// ══ LANGUAGE ══
+let lang = 'fr';
+function setLang(l) {
+  if (l===lang) return; lang = l;
+  const els = document.querySelectorAll('[data-fr]');
+  els.forEach(el => { el.style.transition='opacity .15s ease'; el.style.opacity='0'; });
+  setTimeout(() => {
+    els.forEach(el => { el.textContent = el.getAttribute('data-'+l); });
+    els.forEach((el,i) => setTimeout(() => {
+      el.style.transition='opacity .32s ease'; el.style.opacity='1';
+    }, i*22));
+  }, 160);
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('on', b.textContent.trim().toLowerCase()===l));
+}
+
+// ══ SHARE ══
+function shareCard() {
+  if (navigator.share) {
+    navigator.share({title:'ModeA — Atelier de Couture', text:'Unique. Comme vous. · Cannes', url:window.location.href}).catch(()=>{});
+  } else {
+    navigator.clipboard && navigator.clipboard.writeText(window.location.href).catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
